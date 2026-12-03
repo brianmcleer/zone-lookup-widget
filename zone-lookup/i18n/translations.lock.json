@@ -1822,8 +1822,8 @@
         "da": {
           "file": "168e713dc300",
           "counts": {
-            "esri": 19,
-            "esri-check": 1,
+            "esri": 20,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -4762,8 +4762,8 @@
         "he": {
           "file": "85f406cb9050",
           "counts": {
-            "esri": 19,
-            "esri-check": 1,
+            "esri": 20,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -6447,8 +6447,8 @@
         "it": {
           "file": "2fb76aca0162",
           "counts": {
-            "esri": 19,
-            "esri-check": 1,
+            "esri": 20,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -7287,8 +7287,8 @@
         "ko": {
           "file": "94a9778a4326",
           "counts": {
-            "esri": 19,
-            "esri-check": 1,
+            "esri": 20,
+            "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -17159,8 +17159,8 @@
         "bs": {
           "file": "41b9c1cb936b",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -17199,8 +17199,8 @@
         "ca": {
           "file": "304b2610630c",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -18592,14 +18592,14 @@
           }
         },
         "de": {
-          "file": "2d8ca7b6f434",
+          "file": "2daa5c1bf02c",
           "counts": {
-            "esri": 8,
+            "esri": 9,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 91,
+            "machine": 90,
             "stale": 0,
             "missing": 0
           },
@@ -19053,11 +19053,6 @@
               "t": "Token für Feld einfügen {alias}",
               "src": "machine",
               "h": "bdff10403acb"
-            },
-            "showHelpGuide": {
-              "t": "Show Help Guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
             }
           }
         },
@@ -20459,8 +20454,8 @@
         "fi": {
           "file": "7d9d75330d43",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -21854,8 +21849,8 @@
         "hr": {
           "file": "c62310473efb",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -22319,8 +22314,8 @@
         "hu": {
           "file": "6d23dc16eeb2",
           "counts": {
-            "esri": 8,
-            "esri-check": 1,
+            "esri": 7,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -24184,8 +24179,8 @@
         "ko": {
           "file": "207abe7d9f21",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -26044,8 +26039,8 @@
         "nl": {
           "file": "1e83de4222ab",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -26509,8 +26504,8 @@
         "pl": {
           "file": "9ad3d4ff3965",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -27439,8 +27434,8 @@
         "pt-pt": {
           "file": "86307fb6a017",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -30224,8 +30219,8 @@
         "sv": {
           "file": "72ec21f5799d",
           "counts": {
-            "esri": 9,
-            "esri-check": 0,
+            "esri": 8,
+            "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -31157,14 +31152,14 @@
           }
         },
         "tr": {
-          "file": "dd78cdf4b337",
+          "file": "f7806ee5e8ce",
           "counts": {
             "esri": 7,
-            "esri-check": 1,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 91,
+            "machine": 90,
             "stale": 0,
             "missing": 0
           },
@@ -31618,11 +31613,6 @@
               "t": "Alan için Ekle token for field {alias}",
               "src": "machine",
               "h": "bdff10403acb"
-            },
-            "showHelpGuide": {
-              "t": "Show help guide",
-              "src": "machine",
-              "h": "03e9f0b81336"
             }
           }
         },

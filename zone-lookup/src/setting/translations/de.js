@@ -100,7 +100,7 @@ System.register([], function (e) {
         aliasTypeClickToInsert: "{alias} (){type}) : Klicken Sie zum Einfügen",
         insertTokenForFieldAlias: "Token für Feld einfügen {alias}",
         help: "Hilfe",
-        showHelpGuide: "Show Help Guide",
+        showHelpGuide: "Hilfeanweisungen anzeigen",
         showTheQuestionMarkButtonThat: "Zeigen Sie die Fragezeichentaste an, die das Widget-Hilfehandbuch öffnet"
       })
     }

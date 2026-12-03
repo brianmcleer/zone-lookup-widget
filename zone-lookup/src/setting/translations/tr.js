@@ -100,7 +100,7 @@ System.register([], function (e) {
         aliasTypeClickToInsert: "{alias} ({type}) : eklemek için tıklayın",
         insertTokenForFieldAlias: "Alan için Ekle token for field {alias}",
         help: "Yardım",
-        showHelpGuide: "Show help guide",
+        showHelpGuide: "Yardım kılavuzunu göster",
         showTheQuestionMarkButtonThat: "Widget'ı açan soru işaret düğmesine göster"
       })
     }

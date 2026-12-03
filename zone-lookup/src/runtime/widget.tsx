@@ -1,4 +1,4 @@
-// VERSION: 1.5.0 Conditional result templates - 2026-10-06
+// VERSION: 1.6.0 Look up location message action - 2026-11-25
 import { runCascade, CascadeError } from './cascade'
 import { formatValue, renderTemplate, TemplateSyntaxError } from './template'
 import {
@@ -764,6 +764,40 @@ const Widget = (props: WidgetProps) => {
             addressText || `(${(mapPoint.latitude ?? mapPoint.y).toFixed(5)}, ${(mapPoint.longitude ?? mapPoint.x).toFixed(5)})`
         )
     }, [reverseGeocode, runLookupForPoint])
+
+    // ---- A place handed over by another widget (the "Look up location" message action) ----
+    // The action writes { point, address, timestamp } to mutableStateProps.actionPoint.
+    const lastActionStampRef = useRef(0)
+    const actionPoint = (props as any).mutableStateProps?.actionPoint
+    useEffect(() => {
+        if (!actionPoint?.point || typeof actionPoint.timestamp !== 'number') return
+        if (actionPoint.timestamp === lastActionStampRef.current) return
+        lastActionStampRef.current = actionPoint.timestamp
+        let alive = true
+        void (async () => {
+            try {
+                const mods = await ensureModules()
+                if (!alive) return
+                const p = actionPoint.point
+                const wkid = p.spatialReference?.wkid
+                const point = (!p.spatialReference || wkid === 4326)
+                    ? new mods.Point({ longitude: p.x, latitude: p.y })
+                    : new mods.Point({ x: p.x, y: p.y, spatialReference: p.spatialReference })
+                beaconRef.current?.action('message-action')
+                setClickMode('idle')
+                if (actionPoint.address) {
+                    setAddress(actionPoint.address)
+                    await runLookupForPoint(point, actionPoint.address)
+                } else {
+                    await runMapClickLookup(point)
+                }
+            } catch (e) {
+                beaconRef.current?.error(e, 'message-action')
+                console.error('Zone Lookup message action error:', e)
+            }
+        })()
+        return () => { alive = false }
+    }, [actionPoint, ensureModules, runLookupForPoint, runMapClickLookup])
 
     // ---- Recent search click ----
     const runRecent = useCallback(async (r: RecentSearch) => {

@@ -2,6 +2,12 @@
 
 All notable changes to the Zone Lookup widget. Newest first.
 
+## 1.6.0 (2026-11-25)
+
+### Added
+
+- A "Look up location" message action. Other widgets (Search, Map, an assistant) can hand a place to Zone Lookup from their Action tab, on the "Location changes" or "Record selection changes" trigger. The lookup runs as if the person had clicked that spot, and shows the address when the sender gives one.
+
 ## 1.5.0 (2026-10-06)
 
 ### Added

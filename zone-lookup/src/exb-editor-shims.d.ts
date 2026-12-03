@@ -13,6 +13,13 @@
 // @types/react files.
 
 declare module 'jimu-core' {
+    export const MutableStoreManager: any
+    export const MessageType: any
+    export const appActions: any
+    export function getAppStore (): any
+    export type Message = any
+    export type MessageDescription = any
+    export abstract class AbstractMessageAction { widgetId: string; abstract filterMessageDescription (d: any): boolean; abstract filterMessage (m: any): boolean; abstract onExecute (m: any, c?: any): Promise<boolean> | boolean }
     export namespace React {
         // -- types used in annotations --
         type ReactNode = any
