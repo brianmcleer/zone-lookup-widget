@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "アドレス検索結果。 下にスワイプしてスクロールします。",
         uiCall: "電話番号 {part}",
         resultsFound: "検索結果",
+        shareAddressLine: "住所：{address}",
+        shareZoneLine: "ゾーン：{zone}",
+        _action_lookUpLocation_label: "位置を検索",
         unknownError: "未知のエラー",
         unserializableError: "unserializable エラー"
       })

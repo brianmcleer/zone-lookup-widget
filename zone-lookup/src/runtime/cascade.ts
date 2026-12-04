@@ -42,7 +42,7 @@ const getLayer = (FeatureLayer: any, url: string) => {
     return lyr
 }
 
-export async function runCascade(FeatureLayer: any, baseQuery: any, config: any) {
+export async function runCascade(FeatureLayer: any, baseQuery: any, config: any, signal?: AbortSignal) {
     const unresolved = (): never => {
         throw new CascadeError(config.cascadeUnresolvedMessage || config.errorMessage)
     }
@@ -61,7 +61,8 @@ export async function runCascade(FeatureLayer: any, baseQuery: any, config: any)
     const bufferMeters = rawBuf === undefined || rawBuf === null ? 30 : Number(rawBuf)
     const run = (url: string, q: any, buffered: boolean) =>
         getLayer(FeatureLayer, url).queryFeatures(
-            buffered && bufferMeters > 0 ? { ...q, distance: bufferMeters, units: 'meters' } : q
+            buffered && bufferMeters > 0 ? { ...q, distance: bufferMeters, units: 'meters' } : q,
+            signal ? { signal } : undefined
         )
     const hit = (r: any) => Boolean(r && r.features && r.features.length > 0)
 

@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Výsledky vyhľadávania adresy. Potiahnite prstom nahor alebo nadol, aby ste sa posunuli.",
         uiCall: "Volanie {part}",
         resultsFound: "Výsledky nájdené.",
+        shareAddressLine: "Adresa: {address}",
+        shareZoneLine: "Zóna: {zone}",
+        _action_lookUpLocation_label: "Vyhľadať polohu",
         unknownError: "neznáma chyba",
         unserializableError: "neserializovateľná chyba"
       })

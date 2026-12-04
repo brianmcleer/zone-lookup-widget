@@ -23,7 +23,7 @@ Built generically: any point-in-polygon use case works (leaf pickup areas, counc
 
 ## Requirements
 
-- Target: ArcGIS Experience Builder Developer Edition 1.21.0, matching the supplied manifest and source
+- Target: ArcGIS Experience Builder Developer Edition 1.22.0 (ArcGIS Maps SDK for JavaScript 5.2.0), matching the supplied manifest and source
 - Other versions have not been validated for this update
 - A configured ArcGIS GeocodeServer URL
 - A polygon FeatureLayer holding the zones, added as a data source in the EB app

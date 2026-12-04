@@ -34,7 +34,10 @@ test('Emotion JSX compiler settings remain automatic, not classic', () => {
 })
 test('new template module stays SDK-free and has no expression execution', () => {
   const source = fs.readFileSync(path.join(root, 'src/runtime/template.ts'), 'utf8')
-  assert.doesNotMatch(source, /\b(?:import|require)\s*(?:\(|['"{*])/)
+  // The only import allowed is the widget's own i18n helper (exb-i18n-kit wire, 1.5.x).
+  const imports = [...source.matchAll(/^\s*import\b[^\n]*?from\s+['"]([^'"]+)['"]/gm)].map(m => m[1])
+  assert.deepEqual(imports.filter(p => p !== './i18n-t'), [])
+  assert.doesNotMatch(source, /\brequire\s*\(/)
   assert.doesNotMatch(source, /\beval\s*\(|new\s+Function\b|\bwindow\b|\bdocument\b/)
 })
 test('settings imports no Maps SDK module and uses the shared validator and tokens', () => {

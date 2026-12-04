@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Tìm kiếm kết quả địa chỉ. Kéo lên hay xuống.",
         uiCall: "nhỏ {part}",
         resultsFound: "Kết quả tìm thấy.",
+        shareAddressLine: "Địa chỉ: {address}",
+        shareZoneLine: "Vùng: {zone}",
+        _action_lookUpLocation_label: "Tra cứu vị trí",
         unknownError: "lỗi không rõ",
         unserializableError: "Lỗi không thể gửi đi được"
       })

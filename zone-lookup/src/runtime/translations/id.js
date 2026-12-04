@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Hasil pencarian alamat. Swipe up or down to scroll.",
         uiCall: "Call {part}",
         resultsFound: "Hasil ditemukan.",
+        shareAddressLine: "Alamat: {address}",
+        shareZoneLine: "Zona: {zone}",
+        _action_lookUpLocation_label: "Cari lokasi",
         unknownError: "galat tak dikenal",
         unserializableError: "kesalahan tidak serialisasi"
       })

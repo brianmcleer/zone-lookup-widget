@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Osoitehakutulokset. Pyyhkäise ylös tai alas käärölle.",
         uiCall: "Soita {part}",
         resultsFound: "Tulokset löytyivät.",
+        shareAddressLine: "Osoite: {address}",
+        shareZoneLine: "Vyöhyke: {zone}",
+        _action_lookUpLocation_label: "Hae sijainti",
         unknownError: "tuntematon virhe",
         unserializableError: "epätavallinen virhe"
       })

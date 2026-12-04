@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "地址查询结果。 刷上或下为卷.",
         uiCall: "调用 {part}",
         resultsFound: "发现结果。",
+        shareAddressLine: "地址：{address}",
+        shareZoneLine: "区域：{zone}",
+        _action_lookUpLocation_label: "查找位置",
         unknownError: "未知错误",
         unserializableError: "无序错误"
       })

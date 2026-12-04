@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "ผลการค้นหาที่อยู่ ม้วนขึ้นหรือลงเพื่อเลื่อน",
         uiCall: "เรียก {part}",
         resultsFound: "พบผลลัพธ์แล้ว",
+        shareAddressLine: "ที่อยู่: {address}",
+        shareZoneLine: "โซน: {zone}",
+        _action_lookUpLocation_label: "ค้นหาตำแหน่ง",
         unknownError: "ข้อผิดพลาดไม่ทราบสาเหตุ",
         unserializableError: "ข้อผิดพลาดที่ไม่สามารถตรวจสอบได้"
       })

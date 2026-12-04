@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Adres zoekresultaten. Veeg omhoog of omlaag om te scrollen.",
         uiCall: "Oproep {part}",
         resultsFound: "Resultaten gevonden.",
+        shareAddressLine: "Adres: {address}",
+        shareZoneLine: "Zone: {zone}",
+        _action_lookUpLocation_label: "Locatie opzoeken",
         unknownError: "onbekende fout",
         unserializableError: "onuitwisbare fout"
       })

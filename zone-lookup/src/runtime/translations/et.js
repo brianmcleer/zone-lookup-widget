@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Aadressiotsingu tulemused. Liiguta kerimiseks üles või alla.",
         uiCall: "Helista {part}",
         resultsFound: "Tulemused leitud.",
+        shareAddressLine: "Aadress: {address}",
+        shareZoneLine: "Tsoon: {zone}",
+        _action_lookUpLocation_label: "Otsi asukohta",
         unknownError: "tundmatu viga",
         unserializableError: "seeriaviisiline viga"
       })

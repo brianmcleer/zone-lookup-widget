@@ -1,6 +1,7 @@
-// VERSION: 1.6.0 Look up location message action - 2026-11-25
+// VERSION: 1.6.1 Esri check: cancellable lookups and geocoding, layer filter kept, zone layer reused, recent points keep their spatial reference - 2026-12-04
 import { runCascade, CascadeError } from './cascade'
 import { formatValue, renderTemplate, TemplateSyntaxError } from './template'
+import { isAbortError, recentFromPoint, recentPointProps, prefersReducedMotion, formatLatLon, formatXY } from './lookup-helpers'
 import {
     React,
     css,
@@ -187,6 +188,8 @@ interface RecentSearch {
     address: string
     x: number
     y: number
+    /** Spatial reference JSON; absent means x/y are longitude/latitude. */
+    spatialReference?: { [key: string]: any }
     ts: number
 }
 
@@ -301,6 +304,19 @@ const Widget = (props: WidgetProps) => {
     const clickHandleRef = useRef<any>(null)
     const clickModeRef = useRef<ClickMode>('idle') // mirrored for closures in handlers
     const beaconRef = useRef<BeaconHandle | null>(null)
+    // The running lookup. A new lookup or unmount cancels it (Esri: long work takes an AbortSignal).
+    const lookupAbortRef = useRef<AbortController | null>(null)
+    // Address search, suggestion pick and reverse geocode share one controller; suggestions have their own.
+    const geocodeAbortRef = useRef<AbortController | null>(null)
+    const suggestAbortRef = useRef<AbortController | null>(null)
+    // The zone layer, kept between searches so its service info is fetched once (cascade layers are cached in cascade.ts).
+    const zoneLayerRef = useRef<{ key: string, layer: any } | null>(null)
+    const startGeocode = useCallback((): AbortController => {
+        geocodeAbortRef.current?.abort()
+        const controller = new AbortController()
+        geocodeAbortRef.current = controller
+        return controller
+    }, [])
 
     useEffect(() => { beaconRef.current = beacon.init(props) }, [])
 
@@ -376,6 +392,12 @@ const Widget = (props: WidgetProps) => {
             }
             try { clickHandleRef.current?.remove?.() } catch (_e) { /* noop */ }
             clickHandleRef.current = null
+            lookupAbortRef.current?.abort()
+            lookupAbortRef.current = null
+            geocodeAbortRef.current?.abort()
+            geocodeAbortRef.current = null
+            suggestAbortRef.current?.abort()
+            suggestAbortRef.current = null
         }
     }, [])
 
@@ -475,7 +497,10 @@ const Widget = (props: WidgetProps) => {
             const ext = buildSearchExtent()
             if (ext) params.searchExtent = ext
 
-            const results = await locator.suggestLocations(config.geocodeUrl, params)
+            suggestAbortRef.current?.abort()
+            const suggestController = new AbortController()
+            suggestAbortRef.current = suggestController
+            const results = await locator.suggestLocations(config.geocodeUrl, params, { signal: suggestController.signal })
             if (seq !== suggestSeqRef.current) return
 
             const list: Suggestion[] = (results || []).map((r: any) => ({
@@ -485,6 +510,7 @@ const Widget = (props: WidgetProps) => {
             setShowSuggestions(list.length > 0)
             setActiveIndex(-1)
         } catch (e) {
+            if (isAbortError(e)) return
             console.warn('Zone Lookup suggest error:', e)
             setSuggestions([]); setShowSuggestions(false)
         }
@@ -502,6 +528,11 @@ const Widget = (props: WidgetProps) => {
 
     // ---- Core: spatial lookup for a known geometry point ----
     const runLookupForPoint = useCallback(async (point: any, displayLabel?: string) => {
+        lookupAbortRef.current?.abort()
+        const controller = new AbortController()
+        lookupAbortRef.current = controller
+        const signal = controller.signal
+        const goToOptions = { signal, animate: !prefersReducedMotion() }
         // Dismiss the mobile keyboard before showing results so the portal gets the
         // full portrait viewport instead of the reduced keyboard viewport.
         ; (document.getElementById(inputId) as HTMLInputElement | null)?.blur()
@@ -524,7 +555,17 @@ const Widget = (props: WidgetProps) => {
                 setError(config.errorMessage); setStatusMsg(config.errorMessage); return
             }
 
-            const queryLayer = new FeatureLayer({ url: layerUrl })
+            // Keep the filter the app put on the layer (Esri: start queries from the
+            // layer so its definitionExpression applies). Cascade layers are URLs only.
+            const definitionExpression = config.cascadeMode ? undefined : ((ds as any)?.layer?.definitionExpression || undefined)
+            const layerKey = `${layerUrl}|${definitionExpression || ''}`
+            if (!zoneLayerRef.current || zoneLayerRef.current.key !== layerKey) {
+                zoneLayerRef.current = {
+                    key: layerKey,
+                    layer: new FeatureLayer(definitionExpression ? { url: layerUrl, definitionExpression } : { url: layerUrl })
+                }
+            }
+            const queryLayer = zoneLayerRef.current.layer
 
             // Two-step query: try exact point-in-polygon first; if nothing hits,
             // retry with a small buffer (30m) to catch geocoder precision issues
@@ -543,18 +584,26 @@ const Widget = (props: WidgetProps) => {
             let selectedTemplate = config.resultTemplate
             let lookupMeta: Record<string, any> = {}
             if (config.cascadeMode) {
-                const cascade = await runCascade(FeatureLayer, baseQuery, config)
+                const cascade = await runCascade(FeatureLayer, baseQuery, config, signal)
                 result = cascade.result
                 selectedTemplate = cascade.priority ? (config.cascadePriorityTemplate || config.resultTemplate) : config.resultTemplate
                 lookupMeta = cascade.meta
             } else {
-                result = await queryLayer.queryFeatures(baseQuery)
+                const query = queryLayer.createQuery()
+                query.geometry = baseQuery.geometry
+                query.spatialRelationship = baseQuery.spatialRelationship
+                query.outFields = baseQuery.outFields
+                query.returnGeometry = baseQuery.returnGeometry
+                result = await queryLayer.queryFeatures(query, { signal })
                 // Buffered retry for geocoder precision. bufferMeters = 0 disables
                 // it, so an address just outside a boundary stays outside.
                 const buf = (config as any).bufferMeters
                 const meters = buf === undefined || buf === null ? 30 : Number(buf)
                 if (meters > 0 && (!result.features || result.features.length === 0)) {
-                    result = await queryLayer.queryFeatures({ ...baseQuery, distance: meters, units: 'meters' })
+                    const buffered = query.clone()
+                    buffered.distance = meters
+                    buffered.units = 'meters'
+                    result = await queryLayer.queryFeatures(buffered, { signal })
                 }
             }
 
@@ -568,7 +617,7 @@ const Widget = (props: WidgetProps) => {
                 setStatusMsg(config.outsideAreaMessage)
                 if (graphicsLayerRef.current) {
                     graphicsLayerRef.current.add(new Graphic({ geometry: point, symbol: pinSym }))
-                    await mapViewRef.current?.view?.goTo({ target: point, zoom: config.zoomLevel })
+                    await mapViewRef.current?.view?.goTo({ target: point, zoom: config.zoomLevel }, goToOptions)
                 }
                 return
             }
@@ -588,13 +637,9 @@ const Widget = (props: WidgetProps) => {
             setResultFeature({ attributes: feature.attributes, fields })
             setStatusMsg(__t("resultsFound"))
 
-            if (displayLabel) {
-                pushRecent({
-                    address: displayLabel,
-                    x: point.longitude ?? point.x,
-                    y: point.latitude ?? point.y,
-                    ts: Date.now()
-                })
+            const recentPoint = recentFromPoint(point)
+            if (displayLabel && recentPoint) {
+                pushRecent({ address: displayLabel, ...recentPoint, ts: Date.now() })
             }
 
             if (graphicsLayerRef.current) {
@@ -607,11 +652,13 @@ const Widget = (props: WidgetProps) => {
                 })
                 graphicsLayerRef.current.add(new Graphic({ geometry: feature.geometry, symbol: polySym }))
                 graphicsLayerRef.current.add(new Graphic({ geometry: point, symbol: pinSym }))
-                await mapViewRef.current?.view?.goTo({ target: point, zoom: config.zoomLevel })
+                await mapViewRef.current?.view?.goTo({ target: point, zoom: config.zoomLevel }, goToOptions)
             }
 
             focusResults()
         } catch (e) {
+            // Cancelled by a newer lookup or by unmount: not a failed layer, no error card.
+            if (signal.aborted || isAbortError(e)) return
             beaconRef.current?.error(e, 'search')
             console.error('Zone Lookup error:', e)
             const message = e instanceof TemplateSyntaxError
@@ -620,7 +667,10 @@ const Widget = (props: WidgetProps) => {
             setError(message)
             setStatusMsg(message)
         } finally {
-            setLoading(false)
+            if (lookupAbortRef.current === controller) {
+                lookupAbortRef.current = null
+                setLoading(false)
+            }
         }
     }, [config, ensureModules, clearGraphics, focusResults, pushRecent, inputId])
 
@@ -635,6 +685,7 @@ const Widget = (props: WidgetProps) => {
             void fetchSuggestions(s.text)
             return
         }
+        const controller = startGeocode()
         try {
             const { locator } = await ensureModules()
             const candidates = await locator.addressToLocations(config.geocodeUrl, {
@@ -642,17 +693,19 @@ const Widget = (props: WidgetProps) => {
                 magicKey: s.magicKey,
                 outFields: ['*'],
                 maxLocations: 1
-            })
+            }, { signal: controller.signal })
+            if (controller.signal.aborted) return
             if (!candidates || candidates.length === 0) {
                 setError(config.noAddressMessage); setStatusMsg(config.noAddressMessage); return
             }
             await runLookupForPoint(candidates[0].location, s.text)
         } catch (e) {
+            if (controller.signal.aborted || isAbortError(e)) return
             beaconRef.current?.error(e, 'select-suggestion')
             console.error('Zone Lookup select error:', e)
             setError(config.errorMessage); setStatusMsg(config.errorMessage)
         }
-    }, [config, ensureModules, runLookupForPoint, fetchSuggestions])
+    }, [config, ensureModules, runLookupForPoint, fetchSuggestions, startGeocode])
 
     // ---- Enter on typed text without a picked suggestion ----
     const submitTypedAddress = useCallback(async () => {
@@ -664,6 +717,7 @@ const Widget = (props: WidgetProps) => {
         setLoadingMessage(__dm.searching)
         setError(null)
         setStatusMsg(__dm.searching)
+        const controller = startGeocode()
         try {
             const { locator } = await ensureModules()
             const params: any = {
@@ -673,28 +727,51 @@ const Widget = (props: WidgetProps) => {
             }
             const ext = buildSearchExtent()
             if (ext) params.searchExtent = ext
-            const candidates = await locator.addressToLocations(config.geocodeUrl, params)
+            const candidates = await locator.addressToLocations(config.geocodeUrl, params, { signal: controller.signal })
+            if (controller.signal.aborted) return
             if (!candidates || candidates.length === 0) {
                 setError(config.noAddressMessage); setStatusMsg(config.noAddressMessage); return
             }
             await runLookupForPoint(candidates[0].location, value)
         } catch (e) {
+            if (controller.signal.aborted || isAbortError(e)) return
             beaconRef.current?.error(e, 'search')
             console.error('Zone Lookup submit error:', e)
             setError(e instanceof CascadeError ? e.message : config.errorMessage); setStatusMsg(e instanceof CascadeError ? e.message : config.errorMessage)
         } finally {
-            setLoading(false)
+            // A newer search owns the spinner now; leave it alone.
+            if (geocodeAbortRef.current === controller) setLoading(false)
         }
-    }, [address, config, ensureModules, buildSearchExtent, runLookupForPoint])
+    }, [address, config, ensureModules, buildSearchExtent, runLookupForPoint, startGeocode])
 
     // ---- Reverse geocode helper (point -> address text) ----
-    const reverseGeocode = useCallback(async (point: any): Promise<string> => {
+    // Throws only when cancelled, so the caller can stop; any other failure gives ''.
+    const reverseGeocode = useCallback(async (point: any, signal?: AbortSignal): Promise<string> => {
         try {
             const { locator } = await ensureModules()
-            const res = await locator.locationToAddress(config.geocodeUrl, { location: point })
+            const res = await locator.locationToAddress(config.geocodeUrl, { location: point }, signal ? { signal } : undefined)
             return res?.address || ''
-        } catch (_e) { return '' }
+        } catch (e) {
+            if (signal?.aborted || isAbortError(e)) throw e
+            return ''
+        }
     }, [config.geocodeUrl, ensureModules])
+
+    // "(lat, lon)" for a point with no address. A map in state plane or UTM is projected to
+    // WGS84 first; if that fails the label shows the map's own x, y.
+    const pointLabel = useCallback(async (p: any): Promise<string> => {
+        if (typeof p?.latitude === 'number' && typeof p?.longitude === 'number') return formatLatLon(p.latitude, p.longitude)
+        try {
+            const [projectOperator, SpatialReference] = await loadArcGISJSAPIModules([
+                'esri/geometry/operators/projectOperator',
+                'esri/geometry/SpatialReference'
+            ])
+            if (!projectOperator.isLoaded()) await projectOperator.load()
+            const g: any = projectOperator.execute(p, SpatialReference.WGS84)
+            if (g && typeof g.x === 'number' && typeof g.y === 'number') return formatLatLon(g.y, g.x)
+        } catch (_e) { /* fall through to x, y */ }
+        return formatXY(p?.x, p?.y)
+    }, [])
 
     // ---- Use my location ----
     const handleMyLocation = useCallback(async () => {
@@ -717,10 +794,12 @@ const Widget = (props: WidgetProps) => {
                         longitude: pos.coords.longitude,
                         latitude: pos.coords.latitude
                     })
-                    const addressText = await reverseGeocode(point)
+                    const controller = startGeocode()
+                    const addressText = await reverseGeocode(point, controller.signal)
                     if (addressText) setAddress(addressText)
-                    await runLookupForPoint(point, addressText || `(${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`)
+                    await runLookupForPoint(point, addressText || formatLatLon(pos.coords.latitude, pos.coords.longitude))
                 } catch (e) {
+                    if (isAbortError(e)) return
                     beaconRef.current?.error(e, 'locate')
                     console.error('Zone Lookup geolocate error:', e)
                     setError(config.errorMessage)
@@ -737,7 +816,7 @@ const Widget = (props: WidgetProps) => {
             },
             { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
         )
-    }, [config.errorMessage, ensureModules, reverseGeocode, runLookupForPoint])
+    }, [config.errorMessage, ensureModules, reverseGeocode, runLookupForPoint, startGeocode])
 
     // ---- Click-map mode handlers ----
     const toggleClickMode = useCallback(() => {
@@ -757,13 +836,17 @@ const Widget = (props: WidgetProps) => {
         if (!mapPoint) return
         beaconRef.current?.action('map-click')
         setClickMode('idle')
-        const addressText = await reverseGeocode(mapPoint)
+        const controller = startGeocode()
+        let addressText = ''
+        try {
+            addressText = await reverseGeocode(mapPoint, controller.signal)
+        } catch (_e) {
+            return // cancelled by a newer search or by unmount
+        }
+        if (controller.signal.aborted) return
         if (addressText) setAddress(addressText)
-        await runLookupForPoint(
-            mapPoint,
-            addressText || `(${(mapPoint.latitude ?? mapPoint.y).toFixed(5)}, ${(mapPoint.longitude ?? mapPoint.x).toFixed(5)})`
-        )
-    }, [reverseGeocode, runLookupForPoint])
+        await runLookupForPoint(mapPoint, addressText || await pointLabel(mapPoint))
+    }, [reverseGeocode, runLookupForPoint, startGeocode, pointLabel])
 
     // ---- A place handed over by another widget (the "Look up location" message action) ----
     // The action writes { point, address, timestamp } to mutableStateProps.actionPoint.
@@ -803,7 +886,7 @@ const Widget = (props: WidgetProps) => {
     const runRecent = useCallback(async (r: RecentSearch) => {
         setAddress(r.address)
         const mods = await ensureModules()
-        const point = new mods.Point({ longitude: r.x, latitude: r.y })
+        const point = new mods.Point(recentPointProps(r))
         await runLookupForPoint(point, r.address)
     }, [ensureModules, runLookupForPoint])
 
@@ -827,8 +910,8 @@ const Widget = (props: WidgetProps) => {
             ? formatValue(resultFeature.attributes[subField], resultFeature.fields.find(f => f.name === subField))
             : ''
         const lines = [
-            address && `Address: ${address}`,
-            titleVal && `Zone: ${titleVal}`,
+            address && __t('shareAddressLine', { address }),
+            titleVal && __t('shareZoneLine', { zone: titleVal }),
             subVal && subVal
         ].filter(Boolean)
         return lines.join('\n')

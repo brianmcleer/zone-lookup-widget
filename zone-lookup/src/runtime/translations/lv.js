@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Adrese Lookup rezultāti. Pavelciet uz augšu vai leju, lai ritinātu.",
         uiCall: "Izsaukt {part}",
         resultsFound: "Rezultāti.",
+        shareAddressLine: "Adrese: {address}",
+        shareZoneLine: "Zona: {zone}",
+        _action_lookUpLocation_label: "Meklēt atrašanās vietu",
         unknownError: "nezināma kļūda",
         unserializableError: "nepārspējama kļūda"
       })

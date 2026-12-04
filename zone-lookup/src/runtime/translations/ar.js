@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "نتائج البحث انحنوا أو انحنوا",
         uiCall: "اتصل {part}",
         resultsFound: "النتائج وجدت",
+        shareAddressLine: "العنوان: {address}",
+        shareZoneLine: "المنطقة: {zone}",
+        _action_lookUpLocation_label: "البحث عن الموقع",
         unknownError: "خطأ مجهول",
         unserializableError: "خطأ غير معقول"
       })

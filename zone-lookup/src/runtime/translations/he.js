@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "תוצאות חיפוש לקום או למטה לגלול.",
         uiCall: "Call {part}",
         resultsFound: "תוצאות נמצאו.",
+        shareAddressLine: "כתובת: {address}",
+        shareZoneLine: "אזור: {zone}",
+        _action_lookUpLocation_label: "חיפוש מיקום",
         unknownError: "טעות לא ידועה",
         unserializableError: "טעות בלתי אפשרית"
       })

@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Address lookup sonuçları. Swipe yukarı ya da aşağı kaydırın.",
         uiCall: "Call Call Call {part}",
         resultsFound: "Sonuçlar bulundu.",
+        shareAddressLine: "Adres: {address}",
+        shareZoneLine: "Bölge: {zone}",
+        _action_lookUpLocation_label: "Konumu ara",
         unknownError: "Bilinmeyen hata",
         unserializableError: "Başarısız olmayan hata"
       })

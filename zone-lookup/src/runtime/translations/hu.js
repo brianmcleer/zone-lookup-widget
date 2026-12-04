@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "A cím megkeresi az eredményeket. Felfelé vagy lefelé görgetünk.",
         uiCall: "Hívás {part}",
         resultsFound: "Megvan az eredmény.",
+        shareAddressLine: "Cím: {address}",
+        shareZoneLine: "Zóna: {zone}",
+        _action_lookUpLocation_label: "Hely keresése",
         unknownError: "ismeretlen hiba",
         unserializableError: "nem sorozható hiba"
       })

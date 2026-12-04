@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Adresuoti paieškos rezultatus. Braukite aukštyn arba žemyn, kad slinktumėte.",
         uiCall: "Skambutis {part}",
         resultsFound: "Rezultatai rasti.",
+        shareAddressLine: "Adresas: {address}",
+        shareZoneLine: "Zona: {zone}",
+        _action_lookUpLocation_label: "Ieškoti vietos",
         unknownError: "nežinoma klaida",
         unserializableError: "nenustatoma klaida"
       })

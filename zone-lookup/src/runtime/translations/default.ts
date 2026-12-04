@@ -116,6 +116,9 @@ export default {
   addressLookupResultsSwipeUpOr: 'Address lookup results. Swipe up or down to scroll.',
   uiCall: 'Call {part}',
   resultsFound: 'Results found.',
+  shareAddressLine: 'Address: {address}',
+  shareZoneLine: 'Zone: {zone}',
+  _action_lookUpLocation_label: 'Look up location',
   unknownError: 'unknown error',
   unserializableError: 'unserializable error'
 }

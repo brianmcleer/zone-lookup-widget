@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Adresseoppslagsresultater. Dra opp eller ned for å rulle.",
         uiCall: "Ring {part}",
         resultsFound: "Resultatene ble funnet.",
+        shareAddressLine: "Adresse: {address}",
+        shareZoneLine: "Sone: {zone}",
+        _action_lookUpLocation_label: "Slå opp plassering",
         unknownError: "ukjent feil",
         unserializableError: "uiserbar feil"
       })

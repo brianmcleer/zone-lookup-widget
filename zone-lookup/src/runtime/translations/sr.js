@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Adresiraj rezultate pretraživanja.",
         uiCall: "Позив {part}",
         resultsFound: "Rezultati pronaðeni.",
+        shareAddressLine: "Adresa: {address}",
+        shareZoneLine: "Zona: {zone}",
+        _action_lookUpLocation_label: "Potraži lokaciju",
         unknownError: "nepoznata greška",
         unserializableError: "Neserijalizacijska greška"
       })

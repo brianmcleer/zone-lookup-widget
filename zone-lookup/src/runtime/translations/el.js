@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Αποτελέσματα αναζήτησης διευθύνσεων. Γύρνα πάνω ή κάτω για να πας πάσο.",
         uiCall: "Κλήση {part}",
         resultsFound: "Βρέθηκαν αποτελέσματα.",
+        shareAddressLine: "Διεύθυνση: {address}",
+        shareZoneLine: "Ζώνη: {zone}",
+        _action_lookUpLocation_label: "Αναζήτηση τοποθεσίας",
         unknownError: "άγνωστο σφάλμα",
         unserializableError: "σφάλμα μη ανιχνεύσιμο"
       })

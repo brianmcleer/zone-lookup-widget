@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Resultados da pesquisa do endereço. Deslize para cima ou para baixo para rolar.",
         uiCall: "Chame. {part}",
         resultsFound: "Resultados encontrados.",
+        shareAddressLine: "Endereço: {address}",
+        shareZoneLine: "Zona: {zone}",
+        _action_lookUpLocation_label: "Pesquisar local",
         unknownError: "Erro desconhecido",
         unserializableError: "Erro inserializável"
       })

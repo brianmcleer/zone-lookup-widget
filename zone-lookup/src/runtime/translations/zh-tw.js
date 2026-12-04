@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "地址查詢結果 。 刷上或下卷.",
         uiCall: "呼叫 {part}",
         resultsFound: "已找到成果。",
+        shareAddressLine: "地址：{address}",
+        shareZoneLine: "區域：{zone}",
+        _action_lookUpLocation_label: "查詢位置",
         unknownError: "未知的錯誤",
         unserializableError: "不串連的錯誤"
       })

@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Резултатите от търсенето на адреса. Плъзнете нагоре или надолу, за да превъртате.",
         uiCall: "Обаждане {part}",
         resultsFound: "Резултатите са открити.",
+        shareAddressLine: "Адрес: {address}",
+        shareZoneLine: "Зона: {zone}",
+        _action_lookUpLocation_label: "Търсене на местоположение",
         unknownError: "неизвестна грешка",
         unserializableError: "несериозна грешка"
       })

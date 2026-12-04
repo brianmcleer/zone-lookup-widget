@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Adress lookup resultat. Svepa upp eller ner för att bläddra.",
         uiCall: "Ring samtal {part}",
         resultsFound: "Resultat hittades.",
+        shareAddressLine: "Adress: {address}",
+        shareZoneLine: "Zon: {zone}",
+        _action_lookUpLocation_label: "Slå upp plats",
         unknownError: "Okänd fel",
         unserializableError: "oserialiserbart fel"
       })

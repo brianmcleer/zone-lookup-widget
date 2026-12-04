@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Resultats de la cerca d' adreces. Puja o baixa per desplaçar-se.",
         uiCall: "Crida {part}",
         resultsFound: "Resultats trobats.",
+        shareAddressLine: "Adreça: {address}",
+        shareZoneLine: "Zona: {zone}",
+        _action_lookUpLocation_label: "Cerca la ubicació",
         unknownError: "error desconegut",
         unserializableError: "Error no llegible"
       })

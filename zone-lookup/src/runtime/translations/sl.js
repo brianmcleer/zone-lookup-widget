@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Rezultati iskanja naslova. Podrsnite gor ali dol, da se premaknete.",
         uiCall: "Klic {part}",
         resultsFound: "Rezultati najdeni.",
+        shareAddressLine: "Naslov: {address}",
+        shareZoneLine: "Cona: {zone}",
+        _action_lookUpLocation_label: "Poišči lokacijo",
         unknownError: "neznana napaka",
         unserializableError: "Neizvedljiva napaka"
       })

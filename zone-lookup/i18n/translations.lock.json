@@ -3,8 +3,8 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "8a7db2c134bc",
-      "keys": 101,
+      "en": "c25c07e9ca8c",
+      "keys": 104,
       "hashes": {
         "_widgetLabel": "6752914d15a2",
         "searching": "b52edced9716",
@@ -105,17 +105,20 @@
         "addressLookupResultsSwipeUpOr": "dd5e1518233e",
         "uiCall": "22587f1aa02b",
         "resultsFound": "37e0c51ab045",
+        "shareAddressLine": "0bc18d0d1b64",
+        "shareZoneLine": "18e05ede3b5e",
+        "_action_lookUpLocation_label": "c29141e47acf",
         "unknownError": "af6321ca7a8b",
         "unserializableError": "76e73551597a"
       },
       "locales": {
         "ar": {
-          "file": "7a031c790457",
+          "file": "70c4e7f0f1dd",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -526,16 +529,31 @@
               "t": "النتائج وجدت",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "العنوان: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "المنطقة: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "البحث عن الموقع",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "bg": {
-          "file": "8d0b19775a10",
+          "file": "80b8e05bdcfd",
           "counts": {
             "esri": 19,
             "esri-check": 0,
             "community": 0,
-            "manual": 1,
+            "manual": 4,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -951,16 +969,31 @@
               "t": "Резултатите са открити.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Адрес: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Зона: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Търсене на местоположение",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "bs": {
-          "file": "92b6e37e163d",
+          "file": "954c8bef5d2c",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 2,
             "stale": 0,
@@ -976,16 +1009,31 @@
               "t": "Kopiraj link",
               "src": "machine",
               "h": "2f84eea5d45d"
+            },
+            "shareAddressLine": {
+              "t": "Adresa: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Potraži lokaciju",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "ca": {
-          "file": "3c5fbf52c648",
+          "file": "389c189cf09d",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -1396,16 +1444,31 @@
               "t": "Resultats trobats.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adreça: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Cerca la ubicació",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "cs": {
-          "file": "b97164731843",
+          "file": "78968aa73d39",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -1816,20 +1879,35 @@
               "t": "Výsledky nalezeny.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresa: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zóna: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Vyhledat polohu",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "da": {
-          "file": "168e713dc300",
+          "file": "6fcf8fec48c5",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 2,
             "existing": 0,
             "machine": 81,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "_widgetLabel": {
@@ -2236,20 +2314,30 @@
               "t": "Resultater fundet.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresse: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Slå placering op",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "de": {
-          "file": "3d6df1a9e767",
+          "file": "54f5a6996852",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 2,
             "existing": 0,
             "machine": 81,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "_widgetLabel": {
@@ -2656,16 +2744,26 @@
               "t": "Gefundene Ergebnisse.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresse: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Standort nachschlagen",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "el": {
-          "file": "d8c6efbb49a0",
+          "file": "c8bc53947e1c",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -3076,16 +3174,31 @@
               "t": "Βρέθηκαν αποτελέσματα.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Διεύθυνση: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Ζώνη: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Αναζήτηση τοποθεσίας",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "es": {
-          "file": "fa3123148ea4",
+          "file": "e62784049334",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -3496,16 +3609,31 @@
               "t": "Resultados encontrados.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Dirección: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Buscar ubicación",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "et": {
-          "file": "518e8c73aaf1",
+          "file": "76e881e4a7c5",
           "counts": {
-            "esri": 20,
-            "esri-check": 0,
+            "esri": 19,
+            "esri-check": 1,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -3916,16 +4044,31 @@
               "t": "Tulemused leitud.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Aadress: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Tsoon: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Otsi asukohta",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "fi": {
-          "file": "ad9abf8eb68d",
+          "file": "051b52117e4f",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -4336,20 +4479,35 @@
               "t": "Tulokset löytyivät.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Osoite: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Vyöhyke: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Hae sijainti",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "fr": {
-          "file": "e7b29b971a83",
+          "file": "cbaad0a7e670",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 2,
             "existing": 0,
             "machine": 81,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "_widgetLabel": {
@@ -4756,16 +4914,26 @@
               "t": "Résultats trouvés.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresse: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Rechercher l’emplacement",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "he": {
-          "file": "85f406cb9050",
+          "file": "859f45329b2e",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -5176,16 +5344,31 @@
               "t": "תוצאות נמצאו.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "כתובת: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "אזור: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "חיפוש מיקום",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "hr": {
-          "file": "777dc29a7967",
+          "file": "7df6f70e823d",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -5596,16 +5779,31 @@
               "t": "Rezultati pronađeni.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresa: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Potraži lokaciju",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "hu": {
-          "file": "839193e245df",
+          "file": "5255901c75fd",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -6016,16 +6214,31 @@
               "t": "Megvan az eredmény.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Cím: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zóna: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Hely keresése",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "id": {
-          "file": "d55999816bcb",
+          "file": "227a580b2cdb",
           "counts": {
             "esri": 19,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 82,
             "stale": 0,
@@ -6441,16 +6654,31 @@
               "t": "Hasil ditemukan.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Alamat: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Cari lokasi",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "it": {
-          "file": "2fb76aca0162",
+          "file": "eecec83f929b",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -6861,16 +7089,31 @@
               "t": "Risultati trovati.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Indirizzo: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Cerca posizione",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "ja": {
-          "file": "506b3a57f66a",
+          "file": "11365627e261",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -7281,16 +7524,31 @@
               "t": "検索結果",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "住所：{address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "ゾーン：{zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "位置を検索",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "ko": {
-          "file": "94a9778a4326",
+          "file": "25132317a7f6",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -7701,16 +7959,31 @@
               "t": "결과가 있습니다.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "주소: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "구역: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "위치 조회",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "lt": {
-          "file": "50e21e10f364",
+          "file": "e224e413daa9",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -8121,16 +8394,31 @@
               "t": "Rezultatai rasti.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresas: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Ieškoti vietos",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "lv": {
-          "file": "aa863ffb9308",
+          "file": "87ae60f7cd9b",
           "counts": {
             "esri": 18,
             "esri-check": 2,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -8541,16 +8829,31 @@
               "t": "Rezultāti.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adrese: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Meklēt atrašanās vietu",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "no": {
-          "file": "947784290f6e",
+          "file": "0188ffc61b13",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -8961,20 +9264,35 @@
               "t": "Resultatene ble funnet.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresse: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Sone: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Slå opp plassering",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "nl": {
-          "file": "906d1666b116",
+          "file": "66a83fa8d105",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 2,
             "existing": 0,
             "machine": 81,
             "stale": 0,
-            "missing": 0
+            "missing": 1
           },
           "entries": {
             "_widgetLabel": {
@@ -9381,16 +9699,26 @@
               "t": "Resultaten gevonden.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adres: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Locatie opzoeken",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "pl": {
-          "file": "0c9a2ce9f98a",
+          "file": "be291ab17cad",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -9801,16 +10129,31 @@
               "t": "Wyniki.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adres: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Strefa: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Wyszukaj lokalizację",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "pt-br": {
-          "file": "104fde8a2673",
+          "file": "c6f0d1db1365",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -10221,16 +10564,31 @@
               "t": "Resultados encontrados.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Endereço: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Pesquisar local",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "pt-pt": {
-          "file": "72bec1625ea6",
+          "file": "24cfab9edbe6",
           "counts": {
             "esri": 19,
             "esri-check": 1,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -10641,16 +10999,31 @@
               "t": "Resultados encontrados.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Morada: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Pesquisar localização",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "ro": {
-          "file": "f5f2d06d20ec",
+          "file": "50d04abf628e",
           "counts": {
             "esri": 19,
             "esri-check": 0,
             "community": 0,
-            "manual": 1,
+            "manual": 4,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -11066,16 +11439,31 @@
               "t": "Rezultate găsite.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresă: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zonă: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Caută locația",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "ru": {
-          "file": "6302eb469566",
+          "file": "27d4bb08a0e8",
           "counts": {
             "esri": 19,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 82,
             "stale": 0,
@@ -11491,16 +11879,31 @@
               "t": "Результаты найдены.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Адрес: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Зона: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Найти местоположение",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "sk": {
-          "file": "35a81ab15b38",
+          "file": "d996833ac8ad",
           "counts": {
             "esri": 19,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 82,
             "stale": 0,
@@ -11916,16 +12319,31 @@
               "t": "Výsledky nájdené.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresa: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zóna: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Vyhľadať polohu",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "sl": {
-          "file": "dfde7ba223c1",
+          "file": "cc63fbca1558",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -12336,16 +12754,31 @@
               "t": "Rezultati najdeni.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Naslov: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Cona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Poišči lokacijo",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "sr": {
-          "file": "0090a65a240e",
+          "file": "11952b62f204",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -12756,16 +13189,31 @@
               "t": "Rezultati pronaðeni.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adresa: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zona: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Potraži lokaciju",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "sv": {
-          "file": "ff3d3860b27d",
+          "file": "0c30f117ae21",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -13176,16 +13624,31 @@
               "t": "Resultat hittades.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adress: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zon: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Slå upp plats",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "th": {
-          "file": "7bdd403f26c1",
+          "file": "c6b8a2c726bc",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -13596,16 +14059,31 @@
               "t": "พบผลลัพธ์แล้ว",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "ที่อยู่: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "โซน: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "ค้นหาตำแหน่ง",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "tr": {
-          "file": "75c6cf7ce6e3",
+          "file": "50faf3764535",
           "counts": {
             "esri": 19,
             "esri-check": 1,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -14016,16 +14494,31 @@
               "t": "Sonuçlar bulundu.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Adres: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Bölge: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Konumu ara",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "zh-cn": {
-          "file": "aca09946c718",
+          "file": "29f8c4a84219",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -14436,16 +14929,31 @@
               "t": "发现结果。",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "地址：{address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "区域：{zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "查找位置",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "uk": {
-          "file": "6f39a63a351d",
+          "file": "3acce52b606c",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -14856,16 +15364,31 @@
               "t": "Знайдено результати.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Адреса: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Зона: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Знайти розташування",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "vi": {
-          "file": "b509bf6850c3",
+          "file": "35c6c2fa1be1",
           "counts": {
             "esri": 19,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 82,
             "stale": 0,
@@ -15281,16 +15804,31 @@
               "t": "Kết quả tìm thấy.",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "Địa chỉ: {address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Vùng: {zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "Tra cứu vị trí",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "zh-hk": {
-          "file": "efcd5e572412",
+          "file": "fe619086dea0",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -15701,16 +16239,31 @@
               "t": "已找到成果。",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "地址：{address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "區域：{zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "查詢位置",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         },
         "zh-tw": {
-          "file": "efcd5e572412",
+          "file": "fe619086dea0",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
-            "manual": 0,
+            "manual": 3,
             "existing": 0,
             "machine": 81,
             "stale": 0,
@@ -16121,6 +16674,21 @@
               "t": "已找到成果。",
               "src": "machine",
               "h": "37e0c51ab045"
+            },
+            "shareAddressLine": {
+              "t": "地址：{address}",
+              "src": "manual",
+              "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "區域：{zone}",
+              "src": "manual",
+              "h": "18e05ede3b5e"
+            },
+            "_action_lookUpLocation_label": {
+              "t": "查詢位置",
+              "src": "manual",
+              "h": "c29141e47acf"
             }
           }
         }

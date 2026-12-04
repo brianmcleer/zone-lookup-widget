@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "검색 결과 스와프 업 또는 스크롤 다운.",
         uiCall: "이름 * {part}",
         resultsFound: "결과가 있습니다.",
+        shareAddressLine: "주소: {address}",
+        shareZoneLine: "구역: {zone}",
+        _action_lookUpLocation_label: "위치 조회",
         unknownError: "알 수없는 오류",
         unserializableError: "unserializable 오류"
       })

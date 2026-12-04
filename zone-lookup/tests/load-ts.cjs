@@ -18,7 +18,18 @@ function loadTs(relativePath) {
   }))
   const module = { exports: {} }
   const wrapper = vm.runInThisContext(`(function(require, module, exports) {${result.outputText}\n})`, { filename })
-  wrapper(require, module, module.exports)
+  // Relative imports between widget modules (for example template.ts -> ./i18n-t) load the
+  // .ts source the same way; everything else goes to Node's require.
+  const localRequire = id => {
+    if (id.startsWith('.')) {
+      const base = path.relative(root, path.resolve(path.dirname(filename), id))
+      for (const ext of ['.ts', '.tsx', '/index.ts']) {
+        if (fs.existsSync(path.join(root, base + ext))) return loadTs(base + ext)
+      }
+    }
+    return require(id)
+  }
+  wrapper(localRequire, module, module.exports)
   return module.exports
 }
 module.exports = { loadTs, root }

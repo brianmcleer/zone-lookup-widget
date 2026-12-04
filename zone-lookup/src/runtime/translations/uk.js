@@ -102,6 +102,9 @@ System.register([], function (e) {
         addressLookupResultsSwipeUpOr: "Результати пошуку адрес. Проведіть або вниз, щоб прокрутити.",
         uiCall: "Дзякуй {part}",
         resultsFound: "Знайдено результати.",
+        shareAddressLine: "Адреса: {address}",
+        shareZoneLine: "Зона: {zone}",
+        _action_lookUpLocation_label: "Знайти розташування",
         unknownError: "Невідома помилка",
         unserializableError: "несеріалізована помилка"
       })

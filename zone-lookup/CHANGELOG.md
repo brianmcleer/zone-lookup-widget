@@ -2,6 +2,28 @@
 
 All notable changes to the Zone Lookup widget. Newest first.
 
+## 1.6.1 (2026-12-04)
+
+Esri check (ArcGIS Maps SDK for JavaScript 5.2.0, shipped with Experience Builder 1.22).
+
+### Fixed
+
+- A lookup started while another one is still running cancels the older one, so a slow answer can no longer replace the newer one. Closing the widget cancels the running lookup too. A cancelled lookup shows no error.
+- The zone query starts from the layer (`createQuery`), so a filter the app puts on the zone layer still applies. Cascade queries carry the same cancel signal.
+- Recent searches keep the point's coordinate system. On a geocoder or map in state plane or UTM, a recent search no longer comes back as a wrong longitude/latitude. Recents saved before this release still work.
+- Map moves after a lookup skip the animation when the device asks for reduced motion.
+- Address search, suggestion pick, reverse geocode and address suggestions can be cancelled too. A newer search cancels the older one and leaves the spinner alone.
+- The zone layer is kept between searches, so its service info is fetched once instead of on every search. It is rebuilt when the layer URL or filter changes.
+- A map click with no address is labelled in latitude/longitude on maps in state plane or UTM (projected with `projectOperator`); it shows the map's x, y only if projecting fails.
+- The "Address:" and "Zone:" lines in shared text come from the translation file, translated into all 39 languages.
+- The "Look up location" message action label is translatable (`_action_lookUpLocation_label`, the way Esri widgets do it) and translated into all 39 languages.
+
+### Tests
+
+- New `tests/esri-check.test.cjs` (cancel signals for queries and geocoding, layer filter and reuse, recent points, point labels, reduced motion, translated strings in every locale, no deprecated Maps SDK patterns).
+- The test loader now loads the widget's own relative imports, so `template.test.cjs` runs again; preserved-file hashes refreshed for the shared beacon and editor shims; the template module may import only the widget's own i18n helper. 89 tests pass.
+- `package-lock.json` version brought in line with the manifest.
+
 ## 1.6.0 (2026-11-25)
 
 ### Added

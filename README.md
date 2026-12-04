@@ -41,7 +41,7 @@ zone-lookup-widget/             <- this repo
 
 The live working copy lives in the Experience Builder install:
 ```
-C:\arcgis-experience-builder-1.20\client\your-extensions\widgets\zone-lookup
+C:\arcgis-experience-builder-1.22\client\your-extensions\widgets\zone-lookup
 ```
 
 Edit there, smoke-test there, then publish from this repo with `publish.ps1`.
@@ -74,8 +74,8 @@ GitHub rejects duplicate tags, so version numbers must always increase.
 
 ## Requirements
 
-- ArcGIS Experience Builder 1.19 or 1.20 (React 19). EB 1.18 and earlier are not supported.
-- Node + npm available in the EB `client/` folder for installing dependencies.
+- ArcGIS Experience Builder 1.22 (React 19, ArcGIS Maps SDK for JavaScript 5.2.0).
+- Node + pnpm available in the EB `client/` folder for installing dependencies.
 - GitHub CLI (`gh`) on the publishing machine, authenticated via `gh auth login`.
 
 ### The release zip and the editor shims
