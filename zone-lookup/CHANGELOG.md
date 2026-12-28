@@ -2,6 +2,13 @@
 
 All notable changes to the Zone Lookup widget. Newest first.
 
+## 1.6.3 (2026-12-28)
+
+Accessibility (WCAG 2.1 AA, headings).
+
+- Added: the widget now gives the page a level 1 heading. With a banner title, the title is the `<h1>` (it was an `<h2>`). With no banner title, a screen-reader-only `<h1>` carries the placeholder heading, so the look does not change.
+- Changed: the placeholder and loading headings are `<h2>` (they were `<h3>`), so heading levels no longer skip.
+
 ## 1.6.2 (2026-12-28)
 
 Accessibility (WCAG 2.1 AA), found with axe 4.10.2.

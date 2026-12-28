@@ -2056,11 +2056,16 @@ const Widget = (props: WidgetProps) => {
                 closeLabel={t('close')}
             />
 
+            {/* Page heading for screen readers when no visible banner title is set */}
+            {!(config.headerStyle === 'banner' && config.headerTitle) && (
+                <h1 className="sr-only">{config.headerTitle || config.placeholderHeading || __dm.placeholderHeading}</h1>
+            )}
+
             {/* Header: banner with optional title, or plain intro */}
             {config.headerStyle === 'banner' && (config.headerTitle || config.intro) ? (
                 <div className="zl-banner" role="banner">
                     {config.headerTitle && (
-                        <h2 className="zl-banner-title">{config.headerTitle}</h2>
+                        <h1 className="zl-banner-title">{config.headerTitle}</h1>
                     )}
                     {config.intro && (
                         <div className="zl-intro" dangerouslySetInnerHTML={{ __html: config.intro }} />
@@ -2290,16 +2295,16 @@ const Widget = (props: WidgetProps) => {
                             <div className="zl-placeholder-icon zl-placeholder-icon-loading" aria-hidden="true">
                                 <Loading type={LoadingType.Donut} width={28} height={28} />
                             </div>
-                            <h3 className="zl-placeholder-title">{loadingMessage}</h3>
+                            <h2 className="zl-placeholder-title">{loadingMessage}</h2>
                         </>
                     ) : (
                         <>
                             <div className="zl-placeholder-icon" aria-hidden="true">
                                 <PinSvg size={28} />
                             </div>
-                            <h3 className="zl-placeholder-title">
+                            <h2 className="zl-placeholder-title">
                                 {config.placeholderHeading || __dm.placeholderHeading}
-                            </h3>
+                            </h2>
                             <p className="zl-placeholder-message">
                                 {linkifyPhones(config.placeholderMessage || __dm.placeholderMessage)}
                             </p>
