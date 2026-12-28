@@ -1297,7 +1297,9 @@ const Widget = (props: WidgetProps) => {
       min-height: 38px;
       border: 1px solid var(--gray-300);
       background: transparent; border-radius: 999px;
-      color: var(--primary, #0079c1); cursor: pointer;
+      /* Fixed color on purpose: a theme primary such as #0083bd is only 3.73:1 on the
+         app background #f4f0ef. #006494 is 5.71:1 there and 6.46:1 on white (WCAG 1.4.3). */
+      color: #006494; cursor: pointer;
       transition: background-color 120ms ease, border-color 120ms ease;
     }
     .zl-action-chip:hover, .zl-action-chip:focus-visible {
@@ -1308,8 +1310,8 @@ const Widget = (props: WidgetProps) => {
       outline: 2px solid var(--primary, #0079c1); outline-offset: 1px;
     }
     .zl-action-chip[aria-pressed="true"] {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: #006494;
+      border-color: #006494;
       color: var(--white, #fff);
     }
     .zl-action-chip:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -2118,7 +2120,7 @@ const Widget = (props: WidgetProps) => {
                                     spellCheck: false
                                 } as any)}
                                 aria-autocomplete="list"
-                                aria-controls={listboxId}
+                                aria-controls={showSuggestions ? listboxId : undefined}
                                 aria-activedescendant={activeIndex >= 0 ? `${listboxId}-opt-${activeIndex}` : undefined}
                                 aria-required="true"
                             />

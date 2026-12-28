@@ -1898,16 +1898,16 @@
           }
         },
         "da": {
-          "file": "6fcf8fec48c5",
+          "file": "6e0f085147ae",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
             "manual": 2,
             "existing": 0,
-            "machine": 81,
+            "machine": 82,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -2320,6 +2320,11 @@
               "src": "manual",
               "h": "0bc18d0d1b64"
             },
+            "shareZoneLine": {
+              "t": "Område: {zone}",
+              "src": "machine",
+              "h": "18e05ede3b5e"
+            },
             "_action_lookUpLocation_label": {
               "t": "Slå placering op",
               "src": "manual",
@@ -2335,9 +2340,9 @@
             "community": 0,
             "manual": 2,
             "existing": 0,
-            "machine": 81,
+            "machine": 82,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -2749,6 +2754,11 @@
               "t": "Adresse: {address}",
               "src": "manual",
               "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zone: {zone}",
+              "src": "machine",
+              "h": "18e05ede3b5e"
             },
             "_action_lookUpLocation_label": {
               "t": "Standort nachschlagen",
@@ -4505,9 +4515,9 @@
             "community": 0,
             "manual": 2,
             "existing": 0,
-            "machine": 81,
+            "machine": 82,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -4919,6 +4929,11 @@
               "t": "Adresse: {address}",
               "src": "manual",
               "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Zone: {zone}",
+              "src": "machine",
+              "h": "18e05ede3b5e"
             },
             "_action_lookUpLocation_label": {
               "t": "Rechercher l’emplacement",
@@ -9283,16 +9298,16 @@
           }
         },
         "nl": {
-          "file": "66a83fa8d105",
+          "file": "ce2c29bc686a",
           "counts": {
             "esri": 20,
             "esri-check": 0,
             "community": 0,
             "manual": 2,
             "existing": 0,
-            "machine": 81,
+            "machine": 82,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -9704,6 +9719,11 @@
               "t": "Adres: {address}",
               "src": "manual",
               "h": "0bc18d0d1b64"
+            },
+            "shareZoneLine": {
+              "t": "Gebied: {zone}",
+              "src": "machine",
+              "h": "18e05ede3b5e"
             },
             "_action_lookUpLocation_label": {
               "t": "Locatie opzoeken",

@@ -103,7 +103,7 @@ System.register([], function (e) {
         uiCall: "Opkald {part}",
         resultsFound: "Resultater fundet.",
         shareAddressLine: "Adresse: {address}",
-        shareZoneLine: "Zone: {zone}",
+        shareZoneLine: "Område: {zone}",
         _action_lookUpLocation_label: "Slå placering op",
         unknownError: "ukendt fejl",
         unserializableError: "userialiserbar fejl"

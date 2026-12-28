@@ -103,7 +103,7 @@ System.register([], function (e) {
         uiCall: "Oproep {part}",
         resultsFound: "Resultaten gevonden.",
         shareAddressLine: "Adres: {address}",
-        shareZoneLine: "Zone: {zone}",
+        shareZoneLine: "Gebied: {zone}",
         _action_lookUpLocation_label: "Locatie opzoeken",
         unknownError: "onbekende fout",
         unserializableError: "onuitwisbare fout"

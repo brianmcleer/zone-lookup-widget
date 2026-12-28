@@ -2,6 +2,13 @@
 
 All notable changes to the Zone Lookup widget. Newest first.
 
+## 1.6.2 (2026-12-28)
+
+Accessibility (WCAG 2.1 AA), found with axe 4.10.2.
+
+- Fixed: the address box pointed `aria-controls` at the suggestion list even when the list was not on the page (`aria-valid-attr-value`). It is now only set while the list is showing.
+- Fixed: the "Use my location" and "Pick on map" chips used the theme primary color, which is 3.73:1 on the app background `#f4f0ef` (needs 4.5:1). Chip text is now `#006494` (5.71:1), and a pressed chip uses the same color as its background behind white text (6.46:1).
+
 ## 1.6.1 (2026-12-04)
 
 Esri check (ArcGIS Maps SDK for JavaScript 5.2.0, shipped with Experience Builder 1.22).
